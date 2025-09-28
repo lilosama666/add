@@ -1,0 +1,32 @@
+<?php include 'db.php'; ?>
+
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $title = $_POST['title'];
+    $author = $_POST['author'];
+
+    $sql = "INSERT INTO books (title, author) VALUES ('$title', '$author')";
+    if ($conn->query($sql)) {
+        header("Location: index.php");
+    } else {
+        echo "Error: " . $conn->error;
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Book</title>
+</head>
+<body>
+    <h2>Add New Book</h2>
+    <form method="POST">
+        Title: <input type="text" name="title" required><br><br>
+        Author: <input type="text" name="author" required><br><br>
+        <button type="submit">Save</button>
+    </form>
+    <br>
+    <a href="index.php">Back to List</a>
+</body>
+</html>
